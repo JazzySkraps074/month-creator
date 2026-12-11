@@ -15,10 +15,15 @@
         
         totalMonthObjects++;
         this.config = c;
-
-        if (!Number.isFinite(m) || m < 1 || m > 12) {
+        
+        if (!Number.isFinite(m)) {
             invalidMonthInputs++;
-            this.monthNumber = 1;
+            throw new TypeError("Month must be a number);
+        }
+        
+        if (m < 1 || m > 12) {
+            invalidMonthInputs++;
+            throw new RangeError("Month must be between 1 & 12");
         } else {
             this.monthNumber = m;
         }
@@ -28,9 +33,9 @@
         let m = Number(monthNum);
         m = Math.round(m);
         
-        if (!Number.isFinite(m) || m < 1 || m > 12) {
+        if (m < 1 || m > 12) {
             invalidMonthInputs++;
-            this.monthNumber = 1;
+            throw new RangeError("Month must be between 1 & 12");
         } else {
             this.monthNumber = m;
         }
