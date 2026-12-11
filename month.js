@@ -5,12 +5,12 @@
 */
     const config = require("./config.json");
 
-    let monthNumber;
     let totalMonthObjects = 0;
     let invalidMonthInputs = 0;
     
     class Month {
-    constructor(m, c = config) {
+    constructor(monthNum, c = config) {
+        const m = Number(monthNum);
         totalMonthObjects++;
         this.config = c;
 
@@ -22,7 +22,9 @@
         }
     }
 
-    setMonthNumber (m) {
+    setMonthNumber (monthNum) {
+        const m = Number(monthNum);
+        
         if (!Number.isInteger(m) || (m < 1 || m > 12)) {
             invalidMonthInputs++;
             this.monthNumber = 1;
