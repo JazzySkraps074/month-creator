@@ -10,23 +10,26 @@
     
     class Month {
     constructor(monthNum, c = config) {
+        
         let m = Number(monthNum);
-        m = Math.round(m);
         
         totalMonthObjects++;
         this.config = c;
         
-        if (!Number.isFinite(m)) {
+        if ((typeof monthNum !== "number" && typeof monthNum !== "string") 
+            || !Number.isFinite(m)) {
             invalidMonthInputs++;
             throw new TypeError("Month must be a number");
         }
+
+        m = Math.round(m);
         
         if (m < 1 || m > 12) {
             invalidMonthInputs++;
             throw new RangeError("Month must be between 1 & 12");
-        } else {
-            this.monthNumber = m;
         }
+        
+        this.monthNumber = m;
     }
 
     setMonthNumber (monthNum) {
