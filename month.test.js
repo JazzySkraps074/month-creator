@@ -5,9 +5,9 @@ describe ("Gets month or season based on month number", () => {
 
     /* EP Test #1: Uses 0, which is just outside the
        valid range of 1-12 */
-    test("Month number 0 throws new " +
+    test("Month number 0 throws a " +
          "RangeError", () => {
-        expect (new Month(0)).toThrow(RangeError);
+        expect (() => new Month(0)).toThrow(RangeError);
     })
 
     // BVA Test #1: Uses 1 in the valid range 1-12
@@ -24,14 +24,14 @@ describe ("Gets month or season based on month number", () => {
 
     /* EP Test #2: Uses 13, which is just outside the
        valid range of 1-12 */
-    test("Month number 13 throws new " +
+    test("Month number 13 throws a " +
          "RangeError", () => {
-        expect (new Month(13)).toThrow(RangeError);
+        expect (() => new Month(13)).toThrow(RangeError);
     })
 
-    test("String abc throws new " +
+    test("String abc throws a " +
          "TypeError", () => {
-        expect (new Month("abc")).toThrow(TypeError);
+        expect (() => new Month("abc")).toThrow(TypeError);
     })
 
     test("2.4 rounds to month number 2 " +
