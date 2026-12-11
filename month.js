@@ -18,7 +18,7 @@
         
         if (!Number.isFinite(m)) {
             invalidMonthInputs++;
-            throw new TypeError("Month must be a number);
+            throw new TypeError("Month must be a number");
         }
         
         if (m < 1 || m > 12) {
