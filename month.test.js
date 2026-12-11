@@ -7,7 +7,7 @@ describe ("Gets month or season based on month number", () => {
         const month = new Month(1);
         month.setMonthNumber("2.5");
         expect (month.getMonthNumber()).toBe(3);
-        expect (month.getMonhName()).toBe("March");
+        expect (month.getMonthName()).toBe("March");
     })
 
     test("Setter throws for a month number above 12", () => {
