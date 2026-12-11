@@ -14,7 +14,7 @@
         totalMonthObjects++;
         this.config = c;
 
-        if ((m < 1 || m > 12) && !(m.isInteger())) {
+        if (!Number.isInteger(m) || (m < 1 || m > 12)) {
             invalidMonthInputs++;
             this.monthNumber = 1;
         } else {
@@ -23,7 +23,7 @@
     }
 
     setMonthNumber (m) {
-        if (m < 1 || m > 12) {
+        if (!Number.isInteger(m) || (m < 1 || m > 12)) {
             invalidMonthInputs++;
             this.monthNumber = 1;
         } else {
