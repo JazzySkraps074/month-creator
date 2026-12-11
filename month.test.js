@@ -3,6 +3,14 @@ console.log(Month);
 
 describe ("Gets month or season based on month number", () => {
 
+    test("Setter converts and rounds a numeric string", () => {
+        const month = new Month(1);
+        month.setMonthNumber("2.5");
+
+        expect (month.getMonthNumber()).toBe(3);
+        expect (month.getMonhName()).toBe("March");
+    })
+
     /* EP Test #1: Uses 0, which is just outside the
        valid range of 1-12 */
     test("Month number 0 throws a " +
@@ -40,10 +48,15 @@ describe ("Gets month or season based on month number", () => {
         expect (month.getMonthName()).toBe("February");
     })
 
-    test("2.5 rounds to month number 3 " +
-         "and returns March", () => {
-        const month = new Month(2.5);
+    test("String 2.5 is converted to an integer, " +
+         "rounds to month number 3 and returns March", () => {
+        const month = new Month("2.5");
         expect (month.getMonthName()).toBe("March");
+    })
+
+    test("12.5 rounds to month number 13 " +
+         "and throws a RangeError", () => {
+        expect (() => new Month(12.5)).toThrow(RangeError);
     })
 
     test("Month number 1 returns " +
