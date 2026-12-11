@@ -6,10 +6,14 @@ describe ("Gets month or season based on month number", () => {
     test("Setter converts and rounds a numeric string", () => {
         const month = new Month(1);
         month.setMonthNumber("2.5");
-
         expect (month.getMonthNumber()).toBe(3);
         expect (month.getMonhName()).toBe("March");
     })
+
+    test("Setter throws for a month number above 12", () => {
+        const month = new Month(1);
+        expect (() => month.setMonthNumber(13)).toThrow(RangeError);
+    });
 
     /* EP Test #1: Uses 0, which is just outside the
        valid range of 1-12 */
