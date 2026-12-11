@@ -97,7 +97,6 @@ function reportMetrics() {
         
     let Jan = new Month(1, {ENABLE_SEASON: true});
     let Dec = new Month(12, {ENABLE_SEASON: false});
-    let InvalidMonth = new Month(15, {ENABLE_SEASON: false});
         
     console.log(Jan.toString());
     console.log(Dec.toString());
