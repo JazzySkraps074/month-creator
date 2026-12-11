@@ -18,6 +18,11 @@ describe ("Gets month or season based on month number", () => {
     })
 
     // BVA Test #2: Uses 12 in the valid range 1-12
+    test("Testing if month number 12 returns December", () => {
+        const month = new Month(12);
+        expect (month.getMonthName()).toBe("December");
+    })
+    
     test("Testing if month number 12 returns " +
          "disabled message when seasons are disabled", () => {
         const config = {ENABLE_SEASON: false};
