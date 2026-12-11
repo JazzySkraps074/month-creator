@@ -10,11 +10,13 @@
     
     class Month {
     constructor(monthNum, c = config) {
-        const m = Number(monthNum);
+        let m = Number(monthNum);
+        m = Math.round(m);
+        
         totalMonthObjects++;
         this.config = c;
 
-        if (!Number.isInteger(m) || (m < 1 || m > 12)) {
+        if (!Number.isFinite(m) || m < 1 || m > 12) {
             invalidMonthInputs++;
             this.monthNumber = 1;
         } else {
@@ -23,9 +25,10 @@
     }
 
     setMonthNumber (monthNum) {
-        const m = Number(monthNum);
+        let m = Number(monthNum);
+        m = Math.round(m);
         
-        if (!Number.isInteger(m) || (m < 1 || m > 12)) {
+        if (!Number.isFinite(m) || m < 1 || m > 12) {
             invalidMonthInputs++;
             this.monthNumber = 1;
         } else {
