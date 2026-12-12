@@ -5,7 +5,7 @@
 */
     const config = require("./config.json");
 
-    let totalMonthObjects = 0;
+    let totalMonthInputAttempts = 0;
     let invalidMonthInputs = 0;
     
     class Month {
@@ -13,12 +13,13 @@
         
         let m = Number(monthNum);
         
-        totalMonthObjects++;
+        totalMonthInputAttempts++;
         this.config = c;
         
         if ((typeof monthNum !== "number" && typeof monthNum !== "string") 
             || !Number.isFinite(m)) {
             invalidMonthInputs++;
+            console.warn("Month input rejected: Not a number");
             throw new TypeError("Month must be a number");
         }
 
@@ -26,6 +27,7 @@
         
         if (m < 1 || m > 12) {
             invalidMonthInputs++;
+            console.warn("Month input rejected: Not in range 1-12");
             throw new RangeError("Month must be between 1 & 12");
         }
         
@@ -34,10 +36,21 @@
 
     setMonthNumber (monthNum) {
         let m = Number(monthNum);
+
+        totalMonthInputAttempts++;
+
+        if ((typeof monthNum !== "number" && typeof monthNum !== "string") 
+            || !Number.isFinite(m)) {
+            invalidMonthInputs++;
+            console.warn("Month input rejected: Not a number");
+            throw new TypeError("Month must be a number");
+        }
+        
         m = Math.round(m);
         
         if (m < 1 || m > 12) {
             invalidMonthInputs++;
+            console.warn("Month input rejected: Not in range 1-12");
             throw new RangeError("Month must be between 1 & 12");
         } else {
             this.monthNumber = m;
@@ -85,12 +98,12 @@
 }
 
 function reportMetrics() {
-    const validationRate = totalMonthObjects === 0
+    const validationRate = totalMonthInputAttempts === 0
         ? 0
-        : (invalidMonthInputs / totalMonthObjects) * 100;
+        : (invalidMonthInputs / totalMonthInputAttempts) * 100;
 
     console.log("-----MONTH CREATOR METRICS-----");
-    console.log("Number of Month Objects created:", totalMonthObjects);
+    console.log("Number of Month Input attempts:", totalMonthInputAttempts);
     console.log("Number of Invalid Month inputs:", invalidMonthInputs);
     console.log("Invalid Input Rate: ", validationRate.toFixed(2) + "%");
 }
