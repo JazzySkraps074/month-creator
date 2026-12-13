@@ -19,3 +19,10 @@ The constructor and setter contain a lot of the same code that aid in object cre
 Outside of the `Month` class, there are some example `Month` objects to demonstrate the code, as well as a `reportMetrics` function, which counts input attempts of the `Month` objects that are created, which are output. Finally, `module.exports = Month` exports the `Month` class to `month.test.js`.
 
 Note: While this project involves creating months, it does not include creating dates, days, or any other calendar systems.
+
+## BDD Evidence
+To show that the code works as expected, an example is listed below:
+- Given: A `Month` object `testMonth` is created, with `"2.5"` as the input month number.
+- When: The constructor starts by creating a month, converts the string `"2.5"` to a usable number, rounds the decimal `2.5` to a whole number, becoming `3`.
+- Then: Since the month number is now `3`, the corresponding month that would be output would be `"March"`.
+- Automated test: In `month.test.js`, the test that checks it is `"String 2.5 is converted to an integer, " + "rounds to month number 3 and returns March"`.
