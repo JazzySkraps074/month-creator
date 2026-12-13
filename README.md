@@ -39,4 +39,6 @@ node month.js
 ```
 
 To run the tests:
+```bash
 npm test
+```
