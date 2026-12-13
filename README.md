@@ -26,3 +26,13 @@ To show that the code works as expected, an example is listed below:
 - When: The constructor starts by creating a month, converts the string `"2.5"` to a usable number, rounds the decimal `2.5` to a whole number, becoming `3`.
 - Then: Since the month number is now `3`, the corresponding month that would be output would be `"March"`.
 - Automated test: In `month.test.js`, the test that checks it is `"String 2.5 is converted to an integer, " + "rounds to month number 3 and returns March"`.
+
+## Run the project locally
+
+Requires Node.js and npm.
+
+```bash
+git clone https://github.com/JazzySkraps074/month-creator.git
+cd month-creator
+npm install
+node month.js
