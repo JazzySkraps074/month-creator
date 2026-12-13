@@ -46,10 +46,10 @@ describe ("Gets month or season based on month number", () => {
         expect (() => new Month("abc")).toThrow(TypeError);
     })
 
-    test("2.4 rounds to month number 2 " +
-         "and returns February", () => {
-        const month = new Month(2.4);
-        expect (month.getMonthName()).toBe("February");
+    test("0.5 rounds to month number 1 " +
+         "and returns January", () => {
+        const month = new Month(0.5);
+        expect (month.getMonthName()).toBe("January");
     })
 
     test("String 2.5 is converted to an integer, " +
