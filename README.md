@@ -36,3 +36,6 @@ git clone https://github.com/JazzySkraps074/month-creator.git
 cd month-creator
 npm install
 node month.js
+
+To run the tests:
+npm test
