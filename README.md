@@ -1,5 +1,5 @@
 # Month Creator
-A program that returns a month of the year, alongside a season, based on number input, with tests that aid in checking whether the code works as expected. Includes feature flags for disabling and enabling features when necessary, and metrics that are useful for keeping logs on the program when ran.
+A program that returns a month of the year, alongside a season, based on number input, with tests that aid in checking whether the code works as expected. Includes feature flags for disabling and enabling features when necessary, and logs that are useful for keeping track of inputs on the program when ran.
 
 ## Project Scope
 In this project, the `Month` class holds most of the code and logic, and includes the following:
